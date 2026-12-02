@@ -1,0 +1,35 @@
+# macOS
+.DS_Store
+
+# React and Node.js
+node_modules/
+dist/
+npm-debug.log*
+
+# ASP.NET Core
+bin/
+obj/
+*.user
+*.suo
+appsettings.Local.json
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+
+# Python and machine learning
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Logs
+*.log
