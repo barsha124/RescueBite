@@ -102,3 +102,77 @@ The endpoint returned HTTP 200 OK and the expected JSON response.
 Test case API-TC-002 passed successfully.
 
 Evidence: 14-rescuebite-health-api-test.png.
+
+
+### Frontend and Backend Integration — CORS Configuration
+
+**Date:** 7 December 2026
+
+**Jira reference:** SCRUM-11
+
+#### Objective
+
+Establish communication between the React frontend and ASP.NET Core backend using REST API requests.
+
+#### Implementation
+
+- Researched Cross-Origin Resource Sharing (CORS).
+- Configured a named CORS policy called RescueBiteFrontend in Program.cs.
+- Restricted permitted origins to http://localhost:5173.
+- Configured permitted HTTP methods and request headers.
+- Enabled the CORS policy in the development environment.
+- Preserved the existing Swagger UI and OpenAPI configuration.
+- Configured middleware ordering to apply CORS before authorization.
+
+#### Justification
+
+The frontend and backend operate on different local ports and are therefore considered different origins by the browser. CORS configuration is required to allow the React frontend to access backend API responses.
+
+A restricted origin policy was selected instead of allowing all origins to reduce unnecessary cross-origin access.
+
+#### Testing Status
+
+- Backend build: Pending verification.
+- Swagger regression test: Pending verification.
+- Frontend and backend communication: Pending implementation.
+- Integration testing: Pending.
+
+## 7 December 2026 — Frontend and Backend Integration
+
+**Jira Task:** SCRUM-11 — Establish frontend and backend communication
+
+### Activities Completed
+
+- Configured Cross-Origin Resource Sharing (CORS) in the ASP.NET Core backend.
+- Configured the backend API URL using Vite environment variables.
+- Implemented a reusable API service in the React frontend.
+- Established communication using the Fetch API.
+- Implemented loading, success and error states.
+- Successfully retrieved and displayed the backend health response.
+- Conducted positive and negative integration testing.
+- Verified frontend error handling when the backend server was unavailable.
+
+### Testing Results
+
+Both positive and negative integration tests passed successfully.
+
+### Learning Outcomes
+
+- Understanding frontend and backend communication.
+- Understanding CORS and cross-origin requests.
+- Using environment variables for application configuration.
+- Consuming REST API endpoints in React.
+- Handling asynchronous requests and connection failures.
+- Performing and documenting integration testing.
+
+### Evidence
+
+- [Successful integration test](../evidence/16-frontend-backend-integration-success.png)
+- [Backend connection failure test](../evidence/17-frontend-backend-integration-failure.png)
+
+### Next Steps
+
+- Verify connection recovery after restarting the backend.
+- Commit and push the integration changes to GitHub.
+- Complete SCRUM-11 in Jira.
+- Configure the MySQL database.

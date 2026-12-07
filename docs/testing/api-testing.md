@@ -168,3 +168,87 @@ Additional API testing will be conducted as the following functionalities are de
 - User authentication and authorization.
 - Surplus food listing management.
 - Location-aware
+
+## Test Case 003 — CORS Configuration Regression Testing
+
+| Field | Details |
+|---|---|
+| Test case ID | API-TC-003 |
+| Jira reference | SCRUM-11 |
+| Test date | 7 December 2026 |
+| Test objective | Verify existing API functionality after configuring CORS |
+| Endpoint | /api/Health |
+| HTTP method | GET |
+| Expected status code | 200 OK |
+| Actual status code | 200 OK |
+| Actual response | RescueBite API is running successfully with Healthy status |
+| Test status | Passed |
+
+### Conclusion
+
+The existing health-check endpoint continued to function successfully after the CORS configuration was introduced. No regression was observed in the tested endpoint.
+
+Cross-origin communication between React and ASP.NET Core requires separate integration testing.
+
+### Screenshot Evidence
+
+![Swagger CORS Regression Test](../evidence/15-swagger-cors-regression-test.png)
+
+## Test Case 004 — Frontend and Backend Integration
+
+| Field | Details |
+|---|---|
+| Test case ID | API-TC-004 |
+| Jira reference | SCRUM-11 |
+| Test date | 7 December 2026 |
+| Test type | Integration testing |
+| Test objective | Verify communication between the React frontend and ASP.NET Core backend |
+| Frontend URL | http://localhost:5173 |
+| Backend URL | http://localhost:5222 |
+| Endpoint | GET /api/Health |
+| Expected result | React successfully retrieves and displays the backend health status |
+| Actual result | Backend Connected message displayed with application name, Healthy status, response message and timestamp |
+| Test status | Passed |
+
+### Conclusion
+
+The React frontend successfully communicated with the ASP.NET Core REST API using the Fetch API. The configured CORS policy permitted cross-origin communication between the frontend and backend development servers.
+
+The backend URL was configured using a Vite environment variable, while API communication was implemented through a reusable service module to improve maintainability.
+
+### Screenshot Evidence
+
+![Successful Frontend and Backend Integration](../evidence/16-frontend-backend-integration-success.png)
+
+## Test Case 005 — Backend Connection Failure
+
+| Field | Details |
+|---|---|
+| Test case ID | API-TC-005 |
+| Jira reference | SCRUM-11 |
+| Test date | 7 December 2026 |
+| Test type | Negative integration testing |
+| Test objective | Verify frontend error handling when the backend server is unavailable |
+| Frontend URL | http://localhost:5173 |
+| Backend URL | http://localhost:5222 |
+| Endpoint | GET /api/Health |
+| Preconditions | Frontend running and backend server stopped |
+| Expected result | Frontend displays a connection error without crashing |
+| Actual result | Connection failed: Failed to fetch |
+| Test status | Passed |
+
+### Test Procedure
+
+1. Start the React frontend and ASP.NET Core backend.
+2. Verify successful communication between both applications.
+3. Stop the backend server using Control + C.
+4. Refresh the frontend webpage.
+5. Observe the displayed error message.
+
+### Conclusion
+
+The React frontend successfully handled the unavailable backend server by displaying an appropriate connection error instead of crashing. This verified the effectiveness of the implemented error-handling mechanism for backend connection failures.
+
+### Screenshot Evidence
+
+![Backend Connection Failure Test](../evidence/17-frontend-backend-integration-failure.png)
