@@ -1,8 +1,16 @@
+using Microsoft.EntityFrameworkCore;
+using RescueBite.Api.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseMySQL(
+        builder.Configuration.GetConnectionString("DefaultConnection")
+        ?? throw new InvalidOperationException(
+            "Database connection string not configured.")));
 
 // Configure CORS for the React frontend.
 builder.Services.AddCors(options =>

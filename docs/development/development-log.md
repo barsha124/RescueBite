@@ -176,3 +176,112 @@ Both positive and negative integration tests passed successfully.
 - Commit and push the integration changes to GitHub.
 - Complete SCRUM-11 in Jira.
 - Configure the MySQL database.
+
+## 12 December 2026 — MySQL Database Configuration
+
+### Objective
+
+Configure the MySQL database for the RescueBite application and establish database connectivity with the ASP.NET Core backend.
+
+### MySQL Environment Verification
+
+The existing MySQL installation was verified before beginning database configuration.
+
+Commands executed:
+
+- `mysql --version`
+- `brew services list`
+
+Results:
+
+- MySQL client version: 26.7.0
+- Installation method: Homebrew
+- System architecture: ARM64
+- MySQL service status: Started
+
+MySQL was already installed and running successfully. Therefore, no additional installation was required.
+
+### Evidence
+
+[MySQL Installation Verification](../evidence/18-mysql-installation-verification.png)
+
+### Issue Encountered — MySQL Authentication Failure
+
+An attempt was made to access the existing MySQL server using the root account.
+
+Commands executed:
+
+- `mysql -u root -p`
+- `mysql -u root`
+
+Error encountered:
+
+`ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: NO)`
+
+The existing MySQL root password was unavailable, and passwordless authentication was unsuccessful.
+
+### Proposed Solution
+
+Reset the MySQL root password while preserving existing databases and configurations. Verify successful authentication before proceeding with RescueBite database creation.
+
+### Evidence
+
+[MySQL Authentication Error](../evidence/19-mysql-authentication-error.png)
+
+
+## 12 December 2026 — MySQL Database Configuration
+
+### Activities Completed
+
+- Successfully pushed the frontend and backend integration changes to GitHub.
+- Verified the existing MySQL installation and service availability.
+- Resolved the MySQL authentication issue by resetting the root password without reinitializing the database.
+- Created the `rescuebite` database using UTF-8 character encoding (`utf8mb4`) to support multilingual content.
+- Created a dedicated database user, `rescuebite_user`, with permissions restricted to the RescueBite database.
+- Successfully verified database authentication and TCP connectivity using the dedicated user.
+
+### Technical Decisions
+
+- Use a dedicated database account instead of the root account to improve application security.
+- Use database-level permissions to isolate RescueBite from other databases.
+- Store application database credentials securely outside the GitHub repository using .NET User Secrets (planned).
+
+### Next Steps
+
+- Configure MySQL connectivity within the ASP.NET Core backend.
+- Implement and test a database connectivity endpoint using Swagger.
+
+### Evidence
+
+[MySQL Database Connection Success](../evidence/21-mysql-database-connection-success.png)
+
+### Backend Database Configuration
+
+- Installed MySql.EntityFrameworkCore 10.0.12 for database integration with ASP.NET Core .NET 10.
+- Verified package compatibility and checked for known security vulnerabilities.
+- Configured the database connection string using .NET User Secrets to prevent credentials from being committed to GitHub.
+- Created ApplicationDbContext to manage database access using Entity Framework Core.
+- Registered the database context in Program.cs through dependency injection.
+- Successfully built the backend after database configuration.
+
+Actual backend-to-database connectivity testing is pending.
+
+### Backend Database Integration and Testing
+
+- Extended the existing Health API to verify MySQL database connectivity.
+- Implemented asynchronous database connectivity checking using Entity Framework Core.
+- Implemented HTTP 503 error handling for database unavailability.
+- Successfully tested backend-to-database communication using Swagger.
+- Received HTTP 200 OK with the database status reported as Connected.
+
+### Evidence
+
+[Successful Backend Database Integration](../evidence/22-swagger-database-connection-success.png)
+
+### Integration Verification
+
+Following the MySQL database integration, the React frontend was tested again to ensure existing frontend and backend communication remained functional.
+
+The frontend successfully displayed the backend connection status as Healthy. This confirmed successful communication across the React frontend, ASP.NET Core backend and MySQL database.
+
+The core application architecture is now configured and ready for feature development.

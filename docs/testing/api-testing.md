@@ -252,3 +252,26 @@ The React frontend successfully handled the unavailable backend server by displa
 ### Screenshot Evidence
 
 ![Backend Connection Failure Test](../evidence/17-frontend-backend-integration-failure.png)
+
+## API-TC-006 — Backend Database Connectivity Test
+
+| Field | Details |
+|---|---|
+| Jira Task | SCRUM-9 |
+| Test Date | 12 December 2026 |
+| Test Type | Integration Testing |
+| Testing Tool | Swagger UI |
+| Endpoint | GET /api/Health |
+| Expected Status Code | 200 OK |
+| Actual Status Code | 200 OK |
+| Expected Database Status | Connected |
+| Actual Database Status | Connected |
+| Test Result | Passed |
+
+### Conclusion
+
+The ASP.NET Core backend successfully established a connection with the RescueBite MySQL database using Entity Framework Core. Database connectivity was verified through the existing Health API endpoint using `CanConnectAsync()`.
+
+### Evidence
+
+[Swagger Database Connection Success](../evidence/22-swagger-database-connection-success.png)
