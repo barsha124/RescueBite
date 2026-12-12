@@ -285,3 +285,34 @@ Following the MySQL database integration, the React frontend was tested again to
 The frontend successfully displayed the backend connection status as Healthy. This confirmed successful communication across the React frontend, ASP.NET Core backend and MySQL database.
 
 The core application architecture is now configured and ready for feature development.
+
+## 12 December 2026 — Initial Landing Page Development
+
+**Jira Task:** SCRUM-12 — Develop initial RescueBite landing page
+
+### Activities Completed
+
+- Reused the existing Figma customer landing page as the common public landing page for customers and food businesses.
+- Implemented the landing page using React and CSS.
+- Applied the RescueBite brand colours and typography.
+- Developed the navigation bar, hero section, location and search bar, reusable food listing cards, How It Works section and food business banner.
+- Implemented responsive layouts using CSS media queries.
+- Tested navigation and desktop and mobile layouts.
+- Executed ESLint and successfully generated a production build.
+
+### Implementation Decisions
+
+- Used reusable React components to improve maintainability.
+- Used sample food listings until database-driven listings are implemented.
+- Preserved the existing backend API service.
+- Deferred authentication, search, location detection and reservation functionality to their respective development tasks.
+
+### Evidence
+
+- [Desktop landing page](../evidence/23-landing-page-desktop.png)
+- [Mobile responsive landing page](../evidence/24-landing-page-mobile.png)
+- [Frontend build and lint testing](../evidence/25-landing-page-build-test.png)
+
+### Outcome
+
+The initial public landing page was successfully implemented according to the existing Figma design, providing a responsive frontend foundation for future RescueBite features.
