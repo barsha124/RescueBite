@@ -33,3 +33,19 @@ venv/
 
 # Logs
 *.log
+
+# Machine learning environment
+ml/.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Local machine learning datasets
+ml/data/raw/
+ml/data/processed/
+
+# Trained machine learning models
+ml/models/
+
+# Generated machine learning results
+ml/results/

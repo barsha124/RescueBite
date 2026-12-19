@@ -316,3 +316,217 @@ The core application architecture is now configured and ready for feature develo
 ### Outcome
 
 The initial public landing page was successfully implemented according to the existing Figma design, providing a responsive frontend foundation for future RescueBite features.
+
+## 19 December 2026 – Dataset Collection and Preprocessing
+
+### Objective
+
+To identify, collect and preprocess a publicly available historical bakery sales dataset for the machine learning-based demand forecasting component of RescueBite.
+
+### Implementation
+
+- Identified the French Bakery Daily Sales dataset published on Kaggle by Matthieu Gimbert.
+- Established a dedicated machine learning directory within the RescueBite repository.
+- Configured an isolated Python virtual environment and installed the required machine learning libraries.
+- Recorded installed dependencies in requirements.txt.
+- Implemented a reusable preprocessing script using Python and Pandas.
+- Corrected CSV formatting and converted date, quantity and price attributes into appropriate data types.
+- Separated negative quantity records for further investigation.
+- Aggregated transaction-level records into daily product-level sales quantities.
+
+### Results
+
+| Metric | Result |
+|---|---|
+| Original records | 234,005 |
+| Cleaned records | 232,710 |
+| Excluded records | 1,295 |
+| Unique products | 149 |
+| Daily product records | 29,202 |
+| Total positive sales units | 362,189 |
+| Dataset start date | 2 January 2021 |
+| Dataset end date | 30 September 2022 |
+| Data retention rate | 99.45% |
+
+### Dataset Source
+
+https://www.kaggle.com/datasets/matthieugimbert/french-bakery-daily-sales
+
+### Design Decisions and Limitations
+
+- The original dataset is preserved without modification.
+- Negative quantity records are stored separately because their meaning requires further investigation.
+- Historical sales quantities are used as a proxy for customer demand.
+- The dataset does not contain production or unsold food quantities; therefore, actual food waste reduction cannot be directly measured.
+- The dataset originates from France, which may limit its generalisability to Nepalese food businesses.
+- Raw and processed datasets are excluded from GitHub pending licence verification.
+
+### Evidence
+
+- 26-dataset-source-identification.png
+- 27-dataset-preprocessing-results.png
+
+### Status
+
+Dataset collection and initial preprocessing completed successfully. Exploratory data analysis and forecasting model development are the next stages.
+
+## 19 December 2026 – Exploratory Data Analysis
+
+### Objective
+
+To investigate historical bakery sales patterns and identify relevant features for the proposed Random Forest Regression model.
+
+### Implementation
+
+- Developed a reusable exploratory data analysis script using Python, Pandas, Matplotlib and Seaborn.
+- Analysed product-level sales quantities, monthly sales trends, weekday sales patterns, hourly sales distribution and historical daily sales.
+- Implemented automated generation of five sales visualisations.
+
+### Key Findings
+
+- Sunday recorded the highest average daily sales of 919.77 units.
+- Tuesday recorded the lowest average daily sales of 480.92 units.
+- Saturday recorded an average daily sales quantity of 691.66 units.
+- Average Sunday sales were approximately 91.25% higher than Tuesday sales.
+- Observed weekday variations provide preliminary justification for including calendar-based features in the forecasting model.
+- Traditional Baguette was identified as the highest-selling product, followed by Croissant and Pain au Chocolat.
+- Substantial differences in product sales volumes support the selection of product-level forecasting.
+- Monthly sales exhibited recurring peaks during July and August in 2021 and 2022.
+- Observed monthly variations provide preliminary justification for including month-based features in the forecasting model.
+- The findings indicate potential weekly and seasonal sales patterns, although their generalisability requires further evaluation.
+
+### Limitations
+
+The analysis represents historical positive sales quantities rather than actual customer demand or food waste quantities. Weekday averages are calculated using recorded trading days. Findings from the French bakery dataset may not directly represent Nepalese consumer purchasing behaviour.
+
+### Evidence
+
+- 28-exploratory-data-analysis-results.png
+- Sales visualisations generated in ml/results/
+
+### Status
+
+Exploratory data analysis script executed successfully. Visualisation inspection and feature engineering are the next stages.
+
+## 19 December 2026 – Forecasting Feature Engineering
+
+### Objective
+
+To transform daily product-level bakery sales records into a structured dataset suitable for Random Forest Regression.
+
+### Implementation
+
+- Developed a reusable feature engineering script.
+- Generated calendar-based features, including weekday, day of month, month and weekend indicators.
+- Generated historical sales lag features for one, seven and fourteen calendar days.
+- Calculated historical seven-day average sales and available observation counts.
+- Used only previous sales observations when constructing historical features to prevent temporal data leakage.
+- Excluded records with insufficient historical observations.
+
+### Results
+
+| Metric | Result |
+|---|---|
+| Original daily product records | 29,202 |
+| Forecasting records | 16,905 |
+| Excluded records | 12,297 |
+| Original product labels | 149 |
+| Retained product labels | 95 |
+| Record retention rate | 57.89% |
+| Input features | 10 |
+| Prediction target | Daily positive product sales quantity |
+| Forecasting period | 16 January 2021 – 30 September 2022 |
+
+### Limitations
+
+Missing historical observations were not automatically replaced with zero. Consequently, the initial forecasting dataset excludes products and dates with insufficient recorded sales history. Model evaluation will therefore be conditional on eligible recorded sales days and will not represent the complete product catalogue.
+
+### Evidence
+
+- 29-feature-engineering-results.png
+
+### Status
+
+Feature engineering completed successfully. The forecasting dataset is ready for preliminary model training and evaluation.
+
+## 19 December 2026 – Random Forest Regression Model Development and Evaluation
+
+### Objective
+
+To develop and evaluate an initial machine learning model capable of predicting daily product-level sales quantities using historical bakery sales data.
+
+### Implementation
+
+- Implemented a Random Forest Regression model using Scikit-learn.
+- Applied one-hot encoding to categorical product identifiers.
+- Incorporated calendar-based features, historical sales lag features and rolling average sales.
+- Implemented a chronological 80:20 split based on unique recorded dates.
+- Configured the Random Forest model with 200 decision trees, a maximum depth of 20, a minimum leaf sample size of 2 and a random seed of 42.
+- Compared model performance against previous-day and historical average forecasting baselines.
+- Evaluated forecasting performance using MAE, RMSE and R².
+- Generated actual versus predicted sales visualisations and product-level evaluation results.
+- Saved the trained model using Joblib.
+
+### Evaluation Results
+
+| Forecasting Method | MAE | RMSE | R² |
+|---|---|---|---|
+| Previous-day baseline | 6.7913 | 17.6209 | 0.8959 |
+| Historical average baseline | 6.2190 | 17.2058 | 0.9007 |
+| Random Forest Regression | 4.6713 | 11.7232 | 0.9539 |
+
+### Key Findings
+
+- Random Forest Regression achieved lower prediction errors than both baseline forecasting methods.
+- The model reduced MAE by approximately 31.22% compared with the previous-day baseline.
+- The model reduced MAE by approximately 24.89% compared with the historical average baseline.
+- The achieved R² score of 0.9539 indicates that the model explained approximately 95.39% of the variance in the evaluated sales quantities.
+- The results provide preliminary empirical support for the proposed forecasting approach.
+- Random Forest reduced RMSE by approximately 33.47% compared with the previous-day baseline and 31.86% compared with the historical average baseline.
+- The actual versus predicted sales visualisation for Traditional Baguette demonstrates that the model captures recurring sales fluctuations and broader historical trends.
+- The model underestimated several extreme sales peaks, indicating opportunities for further feature engineering and model refinement.
+- Seven product labels in the testing dataset were not present in the training dataset, highlighting the need for further investigation of unseen-product forecasting performance.
+
+### Generated Outputs
+
+- random_forest_model.joblib
+- model_evaluation.csv
+- forecast_predictions.csv
+- product_evaluation.csv
+- 06-model-comparison.png
+- 07-actual-vs-predicted.png
+
+### Limitations and Future Improvements
+
+- Historical positive sales quantities are used as a proxy for customer demand.
+- Evaluation is restricted to recorded sales days with sufficient historical observations.
+- The forecasting dataset retains 95 of the original 149 product labels.
+- Evaluation represents one-day-ahead forecasting using available historical observations rather than fixed-origin multi-day forecasting.
+- The model has not undergone systematic hyperparameter optimisation or external validation.
+- The dataset does not directly measure food waste or unsold inventory.
+- Generalisability to Nepalese food businesses requires further investigation.
+- Integration with the RescueBite backend and business dashboard remains future development work.
+
+### Evidence
+
+- 30-random-forest-training-and-evaluation.png
+- 31-chronological-training-testing-split.png
+
+### Status
+
+Initial Random Forest Regression model training and evaluation completed successfully. The model outperformed both selected baseline methods in the preliminary experiment.
+
+### Training and Testing Dataset
+
+| Property | Result |
+|---|---|
+| Total forecasting records | 16,905 |
+| Training records | 13,096 |
+| Testing records | 3,809 |
+| Training period | 16 January 2021 – 8 June 2022 |
+| Testing period | 9 June 2022 – 30 September 2022 |
+| Training record proportion | 77.47% |
+| Testing record proportion | 22.53% |
+| Unseen test product labels | 7 |
+
+The dataset was divided chronologically using an 80:20 split of unique recorded dates. Consequently, the proportions of individual product records differ slightly from the intended date-based split. No dates overlap between the training and testing datasets.
