@@ -530,3 +530,21 @@ Initial Random Forest Regression model training and evaluation completed success
 | Unseen test product labels | 7 |
 
 The dataset was divided chronologically using an 80:20 split of unique recorded dates. Consequently, the proportions of individual product records differ slightly from the intended date-based split. No dates overlap between the training and testing datasets.
+
+### Evidence 34 – Authentication Database Implementation and Migration
+
+**Date:** 23 December 2026
+
+**Jira Task:** SCRUM-13 – Implement login and registration functionality
+
+**Description:**
+
+ASP.NET Core Identity was integrated into the RescueBite backend to establish the foundation for secure user authentication. A custom ApplicationUser model was implemented, and ApplicationDbContext was extended to support Identity entities.
+
+The InitialIdentity migration was generated and successfully applied to the MySQL database using Entity Framework Core. Seven Identity tables and one migration history table were created.
+
+Database verification was performed using SHOW TABLES, DESCRIBE AspNetUsers and a query against the migration history table. The results confirmed the successful creation of the authentication schema, including the custom FullName and CreatedAt fields, password hash storage and account lockout fields.
+
+**Outcome:** The authentication database foundation was successfully implemented and verified, preparing the system for user registration, login and role-based authorisation.
+
+**Evidence:** 34_identity_database_migration.png

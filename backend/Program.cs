@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using RescueBite.Api.Data;
+using Microsoft.AspNetCore.Identity;
+using RescueBite.Api.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +13,23 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
         builder.Configuration.GetConnectionString("DefaultConnection")
         ?? throw new InvalidOperationException(
             "Database connection string not configured.")));
+
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+{
+    options.User.RequireUniqueEmail = true;
+
+    options.Password.RequiredLength = 8;
+    options.Password.RequireDigit = true;
+    options.Password.RequireUppercase = true;
+    options.Password.RequireLowercase = true;
+    options.Password.RequireNonAlphanumeric = true;
+
+    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
+    options.Lockout.MaxFailedAccessAttempts = 5;
+    options.Lockout.AllowedForNewUsers = true;
+})
+.AddEntityFrameworkStores<ApplicationDbContext>()
+.AddDefaultTokenProviders();
 
 // Configure CORS for the React frontend.
 builder.Services.AddCors(options =>
@@ -49,6 +68,7 @@ if (app.Environment.IsDevelopment())
     app.UseCors("RescueBiteFrontend");
 }
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
