@@ -548,3 +548,17 @@ Database verification was performed using SHOW TABLES, DESCRIBE AspNetUsers and 
 **Outcome:** The authentication database foundation was successfully implemented and verified, preparing the system for user registration, login and role-based authorisation.
 
 **Evidence:** 34_identity_database_migration.png
+
+### 23 December 2026 – Email Uniqueness and User Role Initialisation
+
+- Implemented a unique database index on the `NormalizedEmail` field to strengthen duplicate email prevention.
+- Generated and successfully applied the `EnforceUniqueEmail` Entity Framework Core migration to MySQL.
+- Implemented automatic role initialisation using ASP.NET Core Identity's `RoleManager`.
+- Configured the two supported application roles: Customer and FoodBusiness.
+- Verified that both roles were successfully created in the `AspNetRoles` table.
+- Tested repeated backend startup and confirmed that duplicate roles were not created.
+- Successfully built and started the ASP.NET Core backend.
+
+**Outcome:** The authentication database foundation and user role initialisation have been completed, establishing the basis for user registration, login and role-based authorisation.
+
+**Evidence:** [Identity role seeding verification](../evidence/35_identity_role_seeding_verification.png)

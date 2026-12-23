@@ -44,6 +44,9 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+// Initialise the required application roles.
+await RoleSeeder.SeedRolesAsync(app.Services);
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
